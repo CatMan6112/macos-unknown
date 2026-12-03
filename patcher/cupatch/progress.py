@@ -218,7 +218,7 @@ def game_running(app):
     return subprocess.run(["pgrep", "-f", str(exe)], capture_output=True).returncode == 0
 
 
-# wine bottles that might have the windows game in them. the last two are
+# wine bottles that might have the windows game in them. the last four are
 # sikarugir, kegworks and wineskin wrappers, which keep the prefix inside the .app
 HOME = pathlib.Path.home()
 BOTTLES = [
@@ -226,6 +226,8 @@ BOTTLES = [
     (HOME / "Library/Containers/com.isaacmarovitz.Whisky/Bottles", "*/user.reg"),
     (HOME / "Applications", "*.app/Contents/SharedSupport/prefix/user.reg"),
     (HOME / "Applications", "*/*.app/Contents/SharedSupport/prefix/user.reg"),
+    (pathlib.Path("/Applications"), "*.app/Contents/SharedSupport/prefix/user.reg"),
+    (pathlib.Path("/Applications"), "*/*.app/Contents/SharedSupport/prefix/user.reg"),
 ]
 WINE_SAVE = "drive_c/users/*/AppData/LocalLow/Orsoniks/CasualtiesUnknown/save.sv"
 
