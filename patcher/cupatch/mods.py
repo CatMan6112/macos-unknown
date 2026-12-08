@@ -54,6 +54,8 @@ def install_loader():
         shutil.rmtree(own)
     own.mkdir()
     shutil.copy2(PAYLOAD / "ShaderSwap.dll", own / "ShaderSwap.dll")
+    # turns off windows only calls in mods like Together that crash the game on mac.
+    shutil.copy2(PAYLOAD / "WinStubs.dll", own / "WinStubs.dll")
 
 
 def sign(app, on):
