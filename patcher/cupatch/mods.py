@@ -12,7 +12,7 @@ the jit, unsigned memory and library validation entitlements are there in both
 cases. mono needs the first two and steamclient.dylib is signed by valve so the
 third one is what lets it load
 """
-import json, os, pathlib, plistlib, shutil, subprocess, tempfile
+import hashlib, json, os, pathlib, plistlib, shutil, subprocess, tempfile
 
 PAYLOAD = pathlib.Path(__file__).resolve().parent.parent / "payload"
 MODS = pathlib.Path.home() / "Library/Application Support/macos-unknown/mods"
@@ -56,6 +56,32 @@ def install_loader():
     shutil.copy2(PAYLOAD / "ShaderSwap.dll", own / "ShaderSwap.dll")
     # turns off windows only calls in mods like Together that crash the game on mac.
     shutil.copy2(PAYLOAD / "WinStubs.dll", own / "WinStubs.dll")
+    STAMP.write_text(payload_stamp())
+
+
+# install_loader only ran when the mods box got turned on, so anyone who already had it on
+# kept the old core and never got WinStubs after updating, and Together crashed on intel.
+# the stamp is a hash of what we installed, so play can tell when its out of date
+STAMP = MODS / ".macos-unknown-loader"
+
+
+def payload_stamp():
+    h = hashlib.sha256()
+    src = PAYLOAD / "mods"
+    files = sorted(f for f in (src / "BepInEx/core").rglob("*") if f.is_file())
+    files += [src / "libdoorstop.dylib", PAYLOAD / "ShaderSwap.dll", PAYLOAD / "WinStubs.dll"]
+    for f in files:
+        h.update(f.relative_to(PAYLOAD).as_posix().encode() + b"\0")
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def loader_current():
+    """True if the mods folder has this launchers BepInEx core and our plugins"""
+    try:
+        return STAMP.read_text() == payload_stamp()
+    except OSError:
+        return False
 
 
 def sign(app, on):

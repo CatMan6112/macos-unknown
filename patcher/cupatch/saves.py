@@ -27,6 +27,11 @@ def stray():
             old = d.parent / f"{d.name}\\{n}"
             if old.is_file():
                 out.append((old, d / n))
+        # 1.1.0 saves every run as <guid>.sv, so those can get stuck out here too
+        for old in d.parent.glob(f"{d.name}\\*.sv"):
+            n = old.name.rsplit("\\", 1)[-1]
+            if n not in NAMES and old.is_file():
+                out.append((old, d / n))
     return out
 
 

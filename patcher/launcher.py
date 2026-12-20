@@ -953,7 +953,9 @@ class Launcher:
     def play(self):
         # an app built before the box existed, or flipped while it failed
         # apps from before the save fix get MONO_IOMAP this way too cause it needs the same re sign
-        if modloader.enabled(APP) != self.mods_on() or not saves.fixed(APP):
+        # and when the launcher got updated with mods on, so the new core and WinStubs go in
+        stale = self.mods_on() and modloader.available() and not modloader.loader_current()
+        if modloader.enabled(APP) != self.mods_on() or not saves.fixed(APP) or stale:
             self.apply_mods(then=self.launch)
             return
         self.launch()
