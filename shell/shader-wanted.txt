@@ -57,6 +57,7 @@ CUG/FogShader
 CUG/HoverShader
 CUG/HumanShader
 CUG/Limb
+CUG/LineOfSightShader
 CUG/LiquidFill
 CUG/MagmaShader
 CUG/ObserverShader

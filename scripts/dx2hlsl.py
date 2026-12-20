@@ -21,7 +21,7 @@ BUILTIN = {
     "_WorldSpaceCameraPos", "unity_MatrixVP", "unity_MatrixInvVP", "unity_MatrixV", "unity_MatrixInvV",
     "glstate_matrix_projection", "unity_MatrixInvP", "unity_ObjectToWorld", "unity_WorldToObject",
     "_Time", "_SinTime", "_CosTime", "unity_DeltaTime", "_ZBufferParams", "unity_OrthoParams",
-    "unity_LODFade", "unity_WorldTransformParams", "unity_RenderingLayer",
+    "unity_LODFade", "unity_WorldTransformParams", "unity_RenderingLayer", "_AlphaToMaskAvailable",
 }
 SKIP_PROPS = {"unity_Lightmaps", "unity_LightmapsInd", "unity_ShadowMasks"}
 C = "xyzw"

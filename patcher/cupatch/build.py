@@ -16,11 +16,11 @@ from . import mods as modloader
 PAYLOAD = pathlib.Path(__file__).resolve().parent.parent / "payload"
 FULL, DEMO = 4576490, 4576510
 # bump when a launcher update changes how the app gets built. older apps have to be rebuilt before play
-PORT = 4
+PORT = 5
 KEEP = ("m_Dependencies", "m_NonModifiableTextures")
 # shader graphs got no metal build so each one gets swapped for its CUG/ port
 GRAPHS = """AberrationShader AlgaeShader BlueHeartPulseShader BonusPass CrystalShimmer DamageScreen
-DirtWaterShader DuneShader Emissivesprite FogShader HoverShader HumanShader Limb LiquidFill MagmaShader
+DirtWaterShader DuneShader Emissivesprite FogShader HoverShader HumanShader Limb LineOfSightShader LiquidFill MagmaShader
 ObserverShader OilShader ProgressiveDestructShader RadBackground RadLine RainShader RedSludgeShader
 SapShader ScreenPass ScreenSpaceDistortion Snowfall WallHole WaterShader""".split()
 
