@@ -7,7 +7,7 @@ download_depot 4576490 4576491 spits out. its read only. the app gets built in
 a staging folder next to <output .app> and moved over at the end so a failed
 build doesnt leave half an app lying around
 """
-import argparse, gzip, json, pathlib, plistlib, shutil, subprocess, sys, time
+import argparse, gzip, hashlib, json, pathlib, plistlib, shutil, subprocess, sys, time
 import UnityPy
 
 from .tt import decode
@@ -16,13 +16,18 @@ from . import mods as modloader
 PAYLOAD = pathlib.Path(__file__).resolve().parent.parent / "payload"
 FULL, DEMO = 4576490, 4576510
 # bump when a launcher update changes how the app gets built. older apps have to be rebuilt before play
-PORT = 5
+PORT = 6
 KEEP = ("m_Dependencies", "m_NonModifiableTextures")
 # shader graphs got no metal build so each one gets swapped for its CUG/ port
 GRAPHS = """AberrationShader AlgaeShader BlueHeartPulseShader BonusPass CrystalShimmer DamageScreen
 DirtWaterShader DuneShader Emissivesprite FogShader HoverShader HumanShader Limb LineOfSightShader LiquidFill MagmaShader
 ObserverShader OilShader ProgressiveDestructShader RadBackground RadLine RainShader RedSludgeShader
 SapShader ScreenPass ScreenSpaceDistortion Snowfall WallHole WaterShader""".split()
+# demo has older versions of these three and everything else uses the full game one
+# demo ice is all white with frost in alpha so full game ScreenPass turns the screen white when cold
+OLDER = {"8701fb22ac00bc51": "CUG/ScreenPassDemo",
+         "7f2278dab010efea": "CUG/HumanShaderDemo",
+         "b67fe40cbe047aab": "CUG/LimbDemo"}
 
 
 class BuildError(Exception):
@@ -69,7 +74,8 @@ def swap_shaders(data, log):
             name = tt["m_ParsedForm"]["m_Name"]
             src = name
             if name.startswith("Shader Graphs/") and name[14:] in GRAPHS:
-                src = "CUG/" + name[14:]
+                blob = hashlib.sha256(bytes(tt["compressedBlob"])).hexdigest()[:16]
+                src = OLDER.get(blob, "CUG/" + name[14:])
             if src not in donor:
                 missing.add(name)
                 continue

@@ -56,7 +56,9 @@ CUG/Emissivesprite
 CUG/FogShader
 CUG/HoverShader
 CUG/HumanShader
+CUG/HumanShaderDemo
 CUG/Limb
+CUG/LimbDemo
 CUG/LineOfSightShader
 CUG/LiquidFill
 CUG/MagmaShader
@@ -69,6 +71,7 @@ CUG/RainShader
 CUG/RedSludgeShader
 CUG/SapShader
 CUG/ScreenPass
+CUG/ScreenPassDemo
 CUG/ScreenSpaceDistortion
 CUG/Snowfall
 CUG/WallHole
